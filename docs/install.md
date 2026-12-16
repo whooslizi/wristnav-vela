@@ -31,14 +31,15 @@ To update, uninstall the old WristNav from the band first. The band won't replac
    - **Allow band access (Mi Fitness)**: approve the prompt. Without it, the phone can't message the band.
    - **Grant location (camera alerts)**: choose *While using*, then *Allow all the time*. GPS only runs during navigation, and only when the navigation source has no camera data.
    - **Battery and autostart settings**: allow unrestricted battery use. On Xiaomi/Redmi/POCO (HyperOS or MIUI) it then opens the Autostart list: turn on **WristNav** and **Mi Fitness**. In each app's battery settings, also choose **No restrictions**. HyperOS kills background apps aggressively otherwise.
-   - **Download cameras near me**: fetches OpenStreetMap speed and red-light cameras within 150 km. Repeat this when you travel somewhere else.
+   - **Download cameras near me**: fetches OpenStreetMap speed and red-light cameras within 150 km. Repeat this when you travel somewhere else. This sends your approximate location to overpass-api.de. Nothing else leaves your phone.
    - **Send a test screen to the band**: the band should open WristNav, show a sample turn with a speed camera, vibrate once, and close itself after about 12 s.
 3. Pick a **Navigation source**. *Auto* uses whichever app is navigating.
+4. **Camera and police alerts** are on by default. Some countries ban camera warnings while driving (Germany and Switzerland, for example; France only allows "danger zones"), so turn this off where they aren't allowed.
 
 ## 3. Waze
 
 - **Stock Waze** doesn't share directions or camera alerts with other apps. While it's open, WristNav shows OpenStreetMap camera alerts but no turns.
-- **Waze Mod** is a modified Waze build that exports navigation data. If you install it (it replaces `com.waze`), tap **Enable Waze Mod** and approve WristNav in the mod's consent screen. You'll then get turns plus Waze's police, speed-camera and red-light alerts. WristNav doesn't ship or link to the mod. Use it at your own risk.
+- **Waze Mod** is a modified Waze build that exports navigation data. If you install it (it replaces `com.waze`), tap **Enable Waze Mod** and approve WristNav in the mod's consent screen. You'll then get turns plus Waze's police, speed-camera and red-light alerts. WristNav doesn't ship or link to the mod. A modified Waze almost certainly breaks Waze's terms of service, and Waze can ban the account you sign in with. If you don't want that risk, use Google Maps, or stock Waze with OSM camera alerts.
 
 ## 4. Gadgetbridge instead of Mi Fitness (optional)
 

@@ -25,6 +25,17 @@ The details are in [docs/research.md](docs/research.md).
 
 Connection to the band: through Mi Fitness (default, two-way), or through Gadgetbridge's Intent API (phone → band only) if you don't use Mi Fitness.
 
+## Things to know
+
+- **Waze Mod and your Waze account:** the Waze Mod is a modified Waze. Using it almost certainly breaks Waze's terms of service, and Waze can ban the account signed in to it. WristNav doesn't ship, link to or need the mod. Google Maps, or stock Waze with OSM camera alerts, work with official apps only, with no ban risk.
+- **Camera alerts and the law:** some countries ban speed-camera warnings while driving. Germany and Switzerland do; France only allows "danger zones". Check the rules where you drive. You can turn camera and police alerts off in the companion app.
+- **Privacy:** your location stays on your phone. The only exception is "Download cameras near me", which sends your approximate location to the OpenStreetMap Overpass API (overpass-api.de) to fetch nearby cameras.
+
+## Credits
+
+- Camera data © OpenStreetMap contributors (ODbL).
+- The Waze Mod interface details and code tables come from [VietNav companion](https://github.com/phucdt1234/Vietnav-companion-app) (MIT).
+
 ## Install
 
 See [docs/install.md](docs/install.md).

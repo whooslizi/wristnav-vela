@@ -35,6 +35,9 @@
     <string name="gb_mac_hint">Địa chỉ MAC vòng đeo cho Gadgetbridge, vd. AA:BB:CC:DD:EE:FF</string>
     <string name="st_band_gb">Vòng đeo qua Gadgetbridge: %1$s (đã cài Gadgetbridge %2$s). Hãy bật Intent API cho vòng đeo trong Gadgetbridge.</string>
     <string name="gb_no_mac">nhập MAC vòng đeo bên dưới</string>
+    <string name="cams_toggle">Cảnh báo camera và cảnh sát</string>
+    <string name="cams_legal">Một số nước cấm cảnh báo camera tốc độ khi lái xe (ví dụ Đức và Thụy Sĩ; Pháp chỉ cho phép \"vùng nguy hiểm\"). Hãy kiểm tra luật nơi bạn lái xe và tắt mục này nếu không được phép.</string>
+    <string name="cams_privacy">Khi tải, vị trí gần đúng của bạn được gửi tới overpass-api.de (OpenStreetMap) để tìm camera quanh bạn. Không có dữ liệu nào khác rời khỏi điện thoại.</string>
     <string name="log_notifs">Ghi log thông báo dẫn đường (gỡ lỗi)</string>
 
     <string name="cams_no_location">Chưa có vị trí. Hãy mở một ứng dụng bản đồ rồi thử lại.</string>

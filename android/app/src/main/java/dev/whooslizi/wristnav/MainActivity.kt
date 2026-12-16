@@ -192,6 +192,7 @@ class MainActivity : Activity() {
             if (Prefs.transport(this) == Prefs.TRANSPORT_GADGETBRIDGE) R.id.tr_gadgetbridge else R.id.tr_mifitness
         )
         findViewById<EditText>(R.id.gb_mac).setText(Prefs.gadgetbridgeMac(this))
+        findViewById<CheckBox>(R.id.cams).isChecked = Prefs.cameraAlerts(this)
     }
 
     private fun saveSettings() {
@@ -207,7 +208,8 @@ class MainActivity : Activity() {
             Prefs.TRANSPORT_MI_FITNESS
         }
         val mac = GadgetbridgeLink.normalizeMac(findViewById<EditText>(R.id.gb_mac).text.toString())
-        Prefs.set(this, source, meters(R.id.turn1, 200), meters(R.id.turn2, 50), findViewById<CheckBox>(R.id.log).isChecked, transport, mac)
+        Prefs.set(this, source, meters(R.id.turn1, 200), meters(R.id.turn2, 50), findViewById<CheckBox>(R.id.log).isChecked, transport, mac,
+            findViewById<CheckBox>(R.id.cams).isChecked)
     }
 
     private fun button(id: Int, action: () -> Unit) = findViewById<Button>(id).setOnClickListener { action() }

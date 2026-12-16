@@ -19,13 +19,14 @@ object Prefs {
     fun logNotifications(ctx: Context): Boolean = sp(ctx).getBoolean("log", false)
     fun transport(ctx: Context): String = sp(ctx).getString("transport", TRANSPORT_MI_FITNESS) ?: TRANSPORT_MI_FITNESS
     fun gadgetbridgeMac(ctx: Context): String = sp(ctx).getString("gb_mac", "") ?: ""
+    fun cameraAlerts(ctx: Context): Boolean = sp(ctx).getBoolean("cams", true)
 
     const val TRANSPORT_MI_FITNESS = "mifitness"
     const val TRANSPORT_GADGETBRIDGE = "gadgetbridge"
 
-    fun set(ctx: Context, source: String, turn1: Int, turn2: Int, log: Boolean, transport: String, gbMac: String) =
+    fun set(ctx: Context, source: String, turn1: Int, turn2: Int, log: Boolean, transport: String, gbMac: String, cams: Boolean) =
         sp(ctx).edit().putString("source", source).putInt("turn1", turn1).putInt("turn2", turn2).putBoolean("log", log)
-            .putString("transport", transport).putString("gb_mac", gbMac).apply()
+            .putString("transport", transport).putString("gb_mac", gbMac).putBoolean("cams", cams).apply()
 }
 
 /**
@@ -43,7 +44,7 @@ object NavHub {
 
     fun update(ctx: Context) {
         val modUnavailable = wazeModStatus != null && wazeModStatus != WazeModClient.Status.ACTIVE
-        mode = pickMode(Prefs.source(ctx), wazeMod != null, gmaps != null, wazeRunning, modUnavailable)
+        mode = pickMode(Prefs.source(ctx), wazeMod != null, gmaps != null, wazeRunning, modUnavailable, Prefs.cameraAlerts(ctx))
         val svc = service
         when {
             mode == Mode.NONE -> svc?.stopSelf()
@@ -58,14 +59,17 @@ object NavHub {
     }
 
     /** [wazeModUnavailable]: we know the mod isn't usable (stock Waze, no consent, disconnected), not just "not answered yet". */
-    fun pickMode(setting: String, wazeModNav: Boolean, gmapsNav: Boolean, wazeRunning: Boolean, wazeModUnavailable: Boolean): Mode {
+    fun pickMode(
+        setting: String, wazeModNav: Boolean, gmapsNav: Boolean, wazeRunning: Boolean, wazeModUnavailable: Boolean,
+        cameraAlerts: Boolean = true,
+    ): Mode {
         val wazeOk = setting != Prefs.SOURCE_GMAPS
         val gmapsOk = setting != Prefs.SOURCE_WAZE
         return when {
             wazeOk && wazeModNav -> Mode.WAZE_MOD
             gmapsOk && gmapsNav -> Mode.GMAPS
-            // Stock Waze: no turns, but OSM cameras while it's open.
-            wazeOk && wazeRunning && wazeModUnavailable -> Mode.WAZE_OSM
+            // Stock Waze: no turns, only OSM cameras while it's open, so nothing to show with camera alerts off.
+            wazeOk && wazeRunning && wazeModUnavailable && cameraAlerts -> Mode.WAZE_OSM
             else -> Mode.NONE
         }
     }

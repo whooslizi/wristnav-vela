@@ -67,7 +67,8 @@ class NavService : Service(), LocationListener {
     /** Re-reads NavHub and publishes the current state. */
     fun refresh() {
         val mode = NavHub.mode
-        val useOsm = mode == Mode.GMAPS || mode == Mode.WAZE_OSM
+        val cams = Prefs.cameraAlerts(this)
+        val useOsm = cams && (mode == Mode.GMAPS || mode == Mode.WAZE_OSM)
         setGps(useOsm)
         if (!useOsm) osmAlert = null
         val base = when (mode) {
@@ -76,7 +77,13 @@ class NavService : Service(), LocationListener {
             Mode.WAZE_OSM -> NavState(Source.WAZE)
             Mode.NONE -> null.also { stopSelf() } // navigation ended before this service finished starting
         } ?: return
-        publish(if (useOsm) base.copy(alert = osmAlert) else base)
+        publish(
+            when {
+                !cams -> base.copy(alert = null)
+                useOsm -> base.copy(alert = osmAlert)
+                else -> base
+            }
+        )
     }
 
     override fun onLocationChanged(loc: Location) {

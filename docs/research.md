@@ -108,4 +108,5 @@ Other band details:
 3. **Google Maps arrow:** text parsing (EN + VI) for now. The companion's "Log navigation notifications" switch records real samples and icon hashes (logcat tag `WristNavCapture`) so the patterns and an icon table can be built from them.
 4. **Xiaomi SDK:** not committed. `android/app/build.gradle.kts` downloads Xiaomi's demo zip and checks the AAR's sha256.
 5. **Gadgetbridge:** added as an optional phone → band transport (companion setting "Connection to the band").
-6. **Pro models:** still unverified on a device. The band layout uses flexbox and has a `@media (shape: rect)` block for 336×480-style screens.
+6. **Legal and privacy (2026-12-17):** camera and police alerts can be turned off (with a note about countries that ban them). The Overpass location request is disclosed in the app and docs. VietNav is credited in the README.
+7. **Pro models:** still unverified on a device. The band layout uses flexbox and has a `@media (shape: rect)` block for 336×480-style screens.

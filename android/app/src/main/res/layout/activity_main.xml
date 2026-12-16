@@ -24,6 +24,7 @@
         <Button android:id="@+id/btn_battery" style="@style/SetupButton" android:text="@string/btn_battery" />
         <Button android:id="@+id/btn_waze" style="@style/SetupButton" android:text="@string/btn_waze" />
         <Button android:id="@+id/btn_cameras" style="@style/SetupButton" android:text="@string/btn_cameras" />
+        <TextView style="@style/Note" android:text="@string/cams_privacy" />
         <Button android:id="@+id/btn_test" style="@style/SetupButton" android:text="@string/btn_test" />
 
         <TextView style="@style/Heading" android:text="@string/source" />
@@ -78,6 +79,15 @@
             android:hint="@string/gb_mac_hint"
             android:importantForAutofill="no"
             android:inputType="textCapCharacters|textNoSuggestions" />
+
+        <CheckBox
+            android:id="@+id/cams"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/cams_toggle" />
+
+        <TextView style="@style/Note" android:text="@string/cams_legal" />
 
         <CheckBox
             android:id="@+id/log"

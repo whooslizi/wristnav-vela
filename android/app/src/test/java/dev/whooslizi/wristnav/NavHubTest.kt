@@ -15,6 +15,11 @@ class NavHubTest {
         assertEquals(Mode.NONE, pick("auto"))
     }
 
+    @Test fun cameraAlertsOffDropsTheCameraOnlyMode() {
+        assertEquals(Mode.NONE, NavHub.pickMode("auto", false, false, true, true, cameraAlerts = false))
+        assertEquals(Mode.GMAPS, NavHub.pickMode("auto", false, true, false, false, cameraAlerts = false))
+    }
+
     @Test fun settingRestrictsSource() {
         assertEquals(Mode.NONE, pick("waze", gmaps = true))
         assertEquals(Mode.NONE, pick("gmaps", mod = true, waze = true))
