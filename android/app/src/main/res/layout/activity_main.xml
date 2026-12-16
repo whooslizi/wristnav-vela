@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="4dp"
+            android:paddingBottom="12dp"
+            android:textSize="15sp" />
+
+        <Button android:id="@+id/btn_notif" style="@style/SetupButton" android:text="@string/btn_notif" />
+        <Button android:id="@+id/btn_band" style="@style/SetupButton" android:text="@string/btn_band" />
+        <Button android:id="@+id/btn_location" style="@style/SetupButton" android:text="@string/btn_location" />
+        <Button android:id="@+id/btn_battery" style="@style/SetupButton" android:text="@string/btn_battery" />
+        <Button android:id="@+id/btn_waze" style="@style/SetupButton" android:text="@string/btn_waze" />
+        <Button android:id="@+id/btn_cameras" style="@style/SetupButton" android:text="@string/btn_cameras" />
+        <Button android:id="@+id/btn_test" style="@style/SetupButton" android:text="@string/btn_test" />
+
+        <TextView style="@style/Heading" android:text="@string/source" />
+
+        <RadioGroup
+            android:id="@+id/source"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/src_auto" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/src_auto" />
+            <RadioButton android:id="@+id/src_waze" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/src_waze" />
+            <RadioButton android:id="@+id/src_gmaps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/src_gmaps" />
+        </RadioGroup>
+
+        <TextView style="@style/Heading" android:text="@string/turn_vib" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <EditText
+                android:id="@+id/turn1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="@string/turn1_hint"
+                android:importantForAutofill="no"
+                android:inputType="number" />
+            <EditText
+                android:id="@+id/turn2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="@string/turn2_hint"
+                android:importantForAutofill="no"
+                android:inputType="number" />
+        </LinearLayout>
+
+        <TextView style="@style/Heading" android:text="@string/transport" />
+
+        <RadioGroup
+            android:id="@+id/transport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/tr_mifitness" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tr_mifitness" />
+            <RadioButton android:id="@+id/tr_gadgetbridge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tr_gadgetbridge" />
+        </RadioGroup>
+
+        <EditText
+            android:id="@+id/gb_mac"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/gb_mac_hint"
+            android:importantForAutofill="no"
+            android:inputType="textCapCharacters|textNoSuggestions" />
+
+        <CheckBox
+            android:id="@+id/log"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/log_notifs" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/about"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

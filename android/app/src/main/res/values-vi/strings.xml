@@ -1,0 +1,49 @@
+<resources>
+    <string name="channel_nav">Dẫn đường</string>
+    <string name="notif_running">Đang gửi chỉ đường tới vòng đeo</string>
+
+    <string name="st_notif">Quyền đọc thông báo: %1$s</string>
+    <string name="st_location">Vị trí: %1$s (luôn cho phép: %2$s)</string>
+    <string name="st_battery">Không giới hạn pin: %1$s</string>
+    <string name="st_waze">Waze: %1$s</string>
+    <string name="st_cameras">Camera OSM đã lưu: %1$d</string>
+    <string name="st_band">Vòng đeo: %1$s (quyền %2$s)</string>
+    <string name="st_band_none">Không tìm thấy vòng đeo. Mi Fitness đã cài và ghép đôi chưa?</string>
+    <string name="st_xiaomi_hint">Xiaomi/HyperOS: bật Tự khởi động cho WristNav và Mi Fitness, và đặt tiết kiệm pin của chúng thành Không hạn chế.</string>
+
+    <string name="waze_active">Đã kết nối Waze Mod (chỉ đường + camera)</string>
+    <string name="waze_consent">Waze Mod cần bạn cho phép, bấm Bật Waze Mod</string>
+    <string name="waze_stock">Waze gốc: chỉ cảnh báo camera từ OSM, không có chỉ đường</string>
+    <string name="waze_unknown">không chạy</string>
+
+    <string name="btn_notif">Cấp quyền đọc thông báo</string>
+    <string name="btn_band">Cho phép truy cập vòng đeo (Mi Fitness)</string>
+    <string name="btn_location">Cấp quyền vị trí (cảnh báo camera)</string>
+    <string name="btn_battery">Cài đặt pin và tự khởi động</string>
+    <string name="btn_waze">Bật Waze Mod</string>
+    <string name="btn_cameras">Tải camera quanh đây (150 km)</string>
+    <string name="btn_test">Gửi màn hình thử tới vòng đeo</string>
+
+    <string name="source">Nguồn dẫn đường</string>
+    <string name="src_auto">Tự động (ứng dụng đang dẫn đường)</string>
+    <string name="turn_vib">Rung trước khi rẽ (mét)</string>
+    <string name="turn1_hint">Lần đầu, vd. 200</string>
+    <string name="turn2_hint">Lần hai, vd. 50</string>
+    <string name="transport">Kết nối tới vòng đeo</string>
+    <string name="tr_mifitness">Mi Fitness (khuyên dùng)</string>
+    <string name="tr_gadgetbridge">Gadgetbridge (chỉ điện thoại → vòng đeo)</string>
+    <string name="gb_mac_hint">Địa chỉ MAC vòng đeo cho Gadgetbridge, vd. AA:BB:CC:DD:EE:FF</string>
+    <string name="st_band_gb">Vòng đeo qua Gadgetbridge: %1$s (đã cài Gadgetbridge %2$s). Hãy bật Intent API cho vòng đeo trong Gadgetbridge.</string>
+    <string name="gb_no_mac">nhập MAC vòng đeo bên dưới</string>
+    <string name="log_notifs">Ghi log thông báo dẫn đường (gỡ lỗi)</string>
+
+    <string name="cams_no_location">Chưa có vị trí. Hãy mở một ứng dụng bản đồ rồi thử lại.</string>
+    <string name="cams_downloading">Đang tải camera…</string>
+    <string name="cams_done">Đã lưu %1$d camera</string>
+    <string name="cams_failed">Tải thất bại: %1$s</string>
+    <string name="test_busy">Đang dẫn đường, hãy thử lại sau khi kết thúc</string>
+    <string name="test_sent">Đang mở WristNav trên vòng đeo…</string>
+    <string name="test_street">Đường Thử</string>
+
+    <string name="about">Không liên kết với Xiaomi, Waze hay Google. Dữ liệu camera © những người đóng góp OpenStreetMap (ODbL). Độ phủ camera phụ thuộc OSM và có thể chưa đầy đủ.</string>
+</resources>

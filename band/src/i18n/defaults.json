@@ -1,0 +1,9 @@
+{
+  "waiting": "Waiting for navigation…",
+  "disconnected": "Phone disconnected",
+  "update": "Update WristNav on the phone",
+  "arrived": "Navigation ended",
+  "exit": "exit {n}",
+  "kind": { "speed": "Speed camera", "red": "Red-light camera", "police": "Police" },
+  "unit": { "m": "m", "km": "km", "h": "h", "min": "min" }
+}

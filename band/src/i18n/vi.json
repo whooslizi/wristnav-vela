@@ -1,0 +1,9 @@
+{
+  "waiting": "Đang chờ dẫn đường…",
+  "disconnected": "Mất kết nối điện thoại",
+  "update": "Hãy cập nhật WristNav trên điện thoại",
+  "arrived": "Đã kết thúc dẫn đường",
+  "exit": "lối ra {n}",
+  "kind": { "speed": "Camera tốc độ", "red": "Camera đèn đỏ", "police": "Cảnh sát" },
+  "unit": { "m": "m", "km": "km", "h": "giờ", "min": "phút" }
+}

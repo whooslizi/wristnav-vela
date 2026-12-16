@@ -1,0 +1,247 @@
+<template>
+  <div class="page">
+    <text class="eta">{{ eta }}</text>
+
+    <div class="turn" if="{{ phase === 'nav' && hasTurn }}">
+      <image class="arrow" src="{{ arrowSrc }}"></image>
+      <text class="dist">{{ distText }}</text>
+      <text class="exit" if="{{ exitText }}">{{ exitText }}</text>
+      <text class="street">{{ street }}</text>
+    </div>
+
+    <div class="alert" if="{{ phase === 'nav' && alertKind }}" style="background-color: {{ alertColor }};">
+      <div class="limit" if="{{ alertLimit }}">
+        <text class="limit-num">{{ alertLimit }}</text>
+      </div>
+      <div class="alert-text">
+        <text class="alert-kind">{{ alertLabel }}</text>
+        <text class="alert-dist">{{ alertDist }}</text>
+      </div>
+    </div>
+
+    <text class="status" if="{{ phase !== 'nav' }}">{{ statusText }}</text>
+    <text class="remain" if="{{ phase === 'nav' }}">{{ remainText }}</text>
+    <text class="warn" if="{{ !connected }}">{{ $t('disconnected') }}</text>
+  </div>
+</template>
+
+<script>
+import interconnect from '@system.interconnect'
+import vibrator from '@system.vibrator'
+import brightness from '@system.brightness'
+import app from '@system.app'
+import { PROTOCOL_VERSION, arrowSrc, vibCount, fmtDist, fmtTime, parseMessage } from '../../common/nav.js'
+
+const ALERT_COLOR = { speed: '#C62828', red: '#B71C1C', police: '#1565C0' }
+const END_DELAY_MS = 3000
+const VIB_GAP_MS = 700
+
+export default {
+  private: {
+    phase: 'waiting', // waiting | nav | ended | too_new
+    connected: true, // the FAQ says the state reads DISCONNECTED right after launch, so trust onclose instead
+    statusText: '',
+    eta: '',
+    hasTurn: false,
+    arrowSrc: '',
+    distText: '',
+    exitText: '',
+    street: '',
+    remainText: '',
+    alertKind: '',
+    alertLabel: '',
+    alertDist: '',
+    alertLimit: '',
+    alertColor: ''
+  },
+
+  onInit() {
+    this.units = { m: this.$t('unit.m'), km: this.$t('unit.km'), h: this.$t('unit.h'), min: this.$t('unit.min') }
+    this.timers = []
+    this.statusText = this.$t('waiting')
+    brightness.setKeepScreenOn({ keepScreenOn: true })
+
+    this.conn = interconnect.instance()
+    this.conn.onmessage = (e) => this.onMessage(e.data)
+    this.conn.onopen = () => {
+      this.connected = true
+      this.sendToPhone('hello')
+    }
+    this.conn.onclose = () => { this.connected = false }
+    this.conn.onerror = () => { this.connected = false }
+    this.sendToPhone('hello')
+  },
+
+  onBackPress() {
+    this.sendToPhone('bye')
+    return false
+  },
+
+  onDestroy() {
+    this.clearTimers()
+    brightness.setKeepScreenOn({ keepScreenOn: false })
+  },
+
+  sendToPhone(type) {
+    this.conn.send({ data: { v: PROTOCOL_VERSION, type: type }, fail: () => {} })
+  },
+
+  onMessage(raw) {
+    const msg = parseMessage(raw)
+    if (!msg) return
+    this.connected = true
+    if (msg.type === 'too_new') {
+      this.phase = 'too_new'
+      this.statusText = this.$t('update')
+    } else if (msg.type === 'end') {
+      this.phase = 'ended'
+      this.statusText = this.$t('arrived')
+      this.clearTimers()
+      this.timers.push(setTimeout(() => app.terminate(), END_DELAY_MS))
+    } else {
+      this.clearTimers() // a nav message cancels a pending exit
+      this.showNav(msg)
+      for (let i = 0; i < vibCount(msg.vib); i++) {
+        this.timers.push(setTimeout(() => vibrator.vibrate({ mode: 'long' }), i * VIB_GAP_MS))
+      }
+    }
+  },
+
+  showNav(msg) {
+    const u = this.units
+    const remain = msg.remain || {}
+    const alert = msg.alert || {}
+    this.phase = 'nav'
+    this.eta = msg.eta || ''
+    this.hasTurn = !!msg.arrow
+    this.arrowSrc = arrowSrc(msg.arrow)
+    this.distText = fmtDist(msg.dist, u)
+    this.exitText = msg.exit ? this.$t('exit', { n: msg.exit }) : ''
+    this.street = msg.street || ''
+    this.remainText = [fmtDist(remain.dist, u), fmtTime(remain.time, u)].filter(Boolean).join(' · ')
+    this.alertKind = ALERT_COLOR[alert.kind] ? alert.kind : ''
+    this.alertLabel = this.alertKind ? this.$t('kind.' + alert.kind) : ''
+    this.alertDist = fmtDist(alert.dist, u)
+    this.alertLimit = alert.limit ? String(alert.limit) : ''
+    this.alertColor = ALERT_COLOR[alert.kind] || '#000000'
+  },
+
+  clearTimers() {
+    this.timers.forEach((t) => clearTimeout(t))
+    this.timers = []
+  }
+}
+</script>
+
+<style>
+.page {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 16px 8px;
+  background-color: #000000;
+}
+.eta {
+  font-size: 20px;
+  color: #9e9e9e;
+}
+.turn {
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.arrow {
+  width: 120px;
+  height: 120px;
+  margin-top: 8px;
+}
+.dist {
+  font-size: 42px;
+  font-weight: bold;
+  color: #ffffff;
+}
+.exit {
+  font-size: 18px;
+  color: #ffd54f;
+}
+.street {
+  width: 100%;
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+  lines: 2;
+  text-overflow: ellipsis;
+}
+.alert {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 16px;
+}
+.limit {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  border-width: 6px;
+  border-color: #ff1744;
+  background-color: #ffffff;
+  justify-content: center;
+  align-items: center;
+  margin-right: 8px;
+}
+.limit-num {
+  font-size: 22px;
+  font-weight: bold;
+  color: #000000;
+}
+.alert-text {
+  flex-direction: column;
+  flex-shrink: 1;
+}
+.alert-kind {
+  font-size: 18px;
+  color: #ffffff;
+}
+.alert-dist {
+  font-size: 30px;
+  font-weight: bold;
+  color: #ffffff;
+}
+.remain {
+  margin-top: 10px;
+  font-size: 18px;
+  color: #9e9e9e;
+}
+.status {
+  font-size: 22px;
+  color: #ffffff;
+  text-align: center;
+}
+.warn {
+  margin-top: 6px;
+  font-size: 16px;
+  color: #ff8a65;
+  text-align: center;
+}
+
+/* Rectangular Pro screens (e.g. 336x480): px scale with width, so shrink to fit the shorter height. */
+@media (shape: rect) {
+  .page { padding: 8px; }
+  .eta { font-size: 14px; }
+  .arrow { width: 72px; height: 72px; margin-top: 2px; }
+  .dist { font-size: 28px; }
+  .street { font-size: 14px; lines: 1; }
+  .alert { margin-top: 4px; padding: 4px; }
+  .limit { width: 40px; height: 40px; border-radius: 20px; border-width: 4px; }
+  .limit-num { font-size: 16px; }
+  .alert-kind { font-size: 13px; }
+  .alert-dist { font-size: 20px; }
+  .remain { margin-top: 4px; font-size: 13px; }
+  .status { font-size: 16px; }
+}
+</style>

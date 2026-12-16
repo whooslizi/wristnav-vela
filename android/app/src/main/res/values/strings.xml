@@ -1,0 +1,52 @@
+<resources>
+    <string name="app_name" translatable="false">WristNav</string>
+    <string name="channel_nav">Navigation</string>
+    <string name="notif_running">Sending directions to your band</string>
+
+    <string name="st_notif">Notification access: %1$s</string>
+    <string name="st_location">Location: %1$s (all the time: %2$s)</string>
+    <string name="st_battery">Unrestricted battery: %1$s</string>
+    <string name="st_waze">Waze: %1$s</string>
+    <string name="st_cameras">OSM cameras stored: %1$d</string>
+    <string name="st_band">Band: %1$s (access %2$s)</string>
+    <string name="st_band_none">Band: not found. Is Mi Fitness installed and paired?</string>
+    <string name="st_xiaomi_hint">Xiaomi/HyperOS: also turn on Autostart for WristNav and Mi Fitness, and set their battery saver to No restrictions.</string>
+
+    <string name="waze_active">Waze Mod connected (turns + cameras)</string>
+    <string name="waze_consent">Waze Mod needs your OK, tap Enable Waze Mod</string>
+    <string name="waze_stock">stock Waze: camera alerts from OSM only, no turns</string>
+    <string name="waze_unknown">not running</string>
+
+    <string name="btn_notif">Grant notification access</string>
+    <string name="btn_band">Allow band access (Mi Fitness)</string>
+    <string name="btn_location">Grant location (camera alerts)</string>
+    <string name="btn_battery">Battery and autostart settings</string>
+    <string name="btn_waze">Enable Waze Mod</string>
+    <string name="btn_cameras">Download cameras near me (150 km)</string>
+    <string name="btn_test">Send a test screen to the band</string>
+
+    <string name="source">Navigation source</string>
+    <string name="src_auto">Auto (whichever app is navigating)</string>
+    <string name="src_waze" translatable="false">Waze</string>
+    <string name="src_gmaps" translatable="false">Google Maps</string>
+    <string name="turn_vib">Vibrate before turns (metres)</string>
+    <string name="turn1_hint">First, e.g. 200</string>
+    <string name="turn2_hint">Second, e.g. 50</string>
+    <string name="transport">Connection to the band</string>
+    <string name="tr_mifitness">Mi Fitness (recommended)</string>
+    <string name="tr_gadgetbridge">Gadgetbridge (phone → band only)</string>
+    <string name="gb_mac_hint">Band MAC for Gadgetbridge, e.g. AA:BB:CC:DD:EE:FF</string>
+    <string name="st_band_gb">Band via Gadgetbridge: %1$s (Gadgetbridge installed %2$s). Turn on its Intent API for the band.</string>
+    <string name="gb_no_mac">set the band MAC below</string>
+    <string name="log_notifs">Log navigation notifications (debug)</string>
+
+    <string name="cams_no_location">No location yet. Open a map app once, then try again.</string>
+    <string name="cams_downloading">Downloading cameras…</string>
+    <string name="cams_done">Saved %1$d cameras</string>
+    <string name="cams_failed">Download failed: %1$s</string>
+    <string name="test_busy">Navigation is running, try again after it ends</string>
+    <string name="test_sent">Opening WristNav on the band…</string>
+    <string name="test_street">Test Street</string>
+
+    <string name="about">Not affiliated with Xiaomi, Waze or Google. Camera data © OpenStreetMap contributors (ODbL). Camera coverage depends on OSM and may be incomplete.</string>
+</resources>
