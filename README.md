@@ -60,7 +60,7 @@ Notes:
 
 ## Releases
 
-Pushing a tag `v*` runs [.github/workflows/release.yml](.github/workflows/release.yml). The workflow:
+Pushing a tag `v*` runs [.github/workflows/release.yml](.github/workflows/release.yml). You can also start it by hand from the Actions tab (**Run workflow**) with a tag such as `v1.0.0`. The tag is created on the chosen branch's latest commit if it doesn't exist yet. The workflow:
 1. builds the .rpk and the signed APK
 2. checks that both carry the same certificate
 3. attaches both files to the GitHub release
@@ -73,7 +73,3 @@ It needs these repository secrets:
 | `WRISTNAV_STORE_PASSWORD` | keystore password |
 | `WRISTNAV_KEY_ALIAS` | key alias |
 | `WRISTNAV_KEY_PASSWORD` | key password |
-
-## License
-
-No license chosen yet.

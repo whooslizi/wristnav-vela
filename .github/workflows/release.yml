@@ -3,6 +3,11 @@ name: release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create or update, e.g. v1.0.0 (made on the selected branch's commit)"
+        required: true
 
 permissions:
   contents: write
@@ -29,8 +34,12 @@ jobs:
           cache-dependency-path: band/package-lock.json
 
       - name: Version from tag
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          case "$TAG" in v[0-9]*) ;; *) echo "Tag must look like v1.2.3, got '$TAG'"; exit 1 ;; esac
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
           echo "VERSION_CODE=${{ github.run_number }}" >> "$GITHUB_ENV"
           echo "WRISTNAV_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
@@ -70,5 +79,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
-          gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP/wristnav-$VERSION.rpk" "$RUNNER_TEMP/wristnav-$VERSION.apk" --clobber
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes
+          gh release upload "$TAG" "$RUNNER_TEMP/wristnav-$VERSION.rpk" "$RUNNER_TEMP/wristnav-$VERSION.apk" --clobber
