@@ -49,4 +49,19 @@
     <string name="test_street">Đường Thử</string>
 
     <string name="about">Không liên kết với Xiaomi, Waze hay Google. Dữ liệu camera © những người đóng góp OpenStreetMap (ODbL). Độ phủ camera phụ thuộc OSM và có thể chưa đầy đủ.</string>
+
+    <string name="tagline">Chỉ đường từng bước trên vòng đeo</string>
+    <string name="sec_status">Trạng thái</string>
+    <string name="sec_setup">Thiết lập</string>
+    <string name="sec_alerts">Cảnh báo camera</string>
+    <string name="sec_debug">Thử và khắc phục sự cố</string>
+    <string name="btn_log">Xem log</string>
+    <string name="log_title">Log</string>
+    <string name="log_refresh">Làm mới</string>
+    <string name="log_copy">Sao chép</string>
+    <string name="log_share">Chia sẻ</string>
+    <string name="log_back">Quay lại</string>
+    <string name="log_copied">Đã sao chép log</string>
+    <string name="log_empty">Chưa có log. Hãy gửi màn hình thử rồi bấm Làm mới.</string>
+    <string name="log_gb_hint">Log của WristNav kể từ lần khởi động gần nhất. Với Gadgetbridge, log cho thấy những gì đã gửi, nhưng không cho biết Gadgetbridge có nhận hay không: để xem điều đó, hãy bật ghi file log trong cài đặt Gadgetbridge và xem log của nó.</string>
 </resources>

@@ -8,99 +8,103 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="16dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp">
 
-        <TextView
-            android:id="@+id/status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:lineSpacingExtra="4dp"
-            android:paddingBottom="12dp"
-            android:textSize="15sp" />
+        <TextView style="@style/Title" android:text="@string/app_name" />
+        <TextView style="@style/Note" android:layout_marginTop="2dp" android:textSize="14sp" android:text="@string/tagline" />
 
-        <Button android:id="@+id/btn_notif" style="@style/SetupButton" android:text="@string/btn_notif" />
-        <Button android:id="@+id/btn_band" style="@style/SetupButton" android:text="@string/btn_band" />
-        <Button android:id="@+id/btn_location" style="@style/SetupButton" android:text="@string/btn_location" />
-        <Button android:id="@+id/btn_battery" style="@style/SetupButton" android:text="@string/btn_battery" />
-        <Button android:id="@+id/btn_waze" style="@style/SetupButton" android:text="@string/btn_waze" />
-        <Button android:id="@+id/btn_cameras" style="@style/SetupButton" android:text="@string/btn_cameras" />
-        <TextView style="@style/Note" android:text="@string/cams_privacy" />
-        <Button android:id="@+id/btn_test" style="@style/SetupButton" android:text="@string/btn_test" />
-
-        <TextView style="@style/Heading" android:text="@string/source" />
-
-        <RadioGroup
-            android:id="@+id/source"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <RadioButton android:id="@+id/src_auto" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/src_auto" />
-            <RadioButton android:id="@+id/src_waze" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/src_waze" />
-            <RadioButton android:id="@+id/src_gmaps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/src_gmaps" />
-        </RadioGroup>
-
-        <TextView style="@style/Heading" android:text="@string/turn_vib" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-            <EditText
-                android:id="@+id/turn1"
-                android:layout_width="0dp"
+        <!-- Status: rows are added in code -->
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/CardTitle" android:text="@string/sec_status" />
+            <LinearLayout
+                android:id="@+id/status"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="@string/turn1_hint"
-                android:importantForAutofill="no"
-                android:inputType="number" />
-            <EditText
-                android:id="@+id/turn2"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="@string/turn2_hint"
-                android:importantForAutofill="no"
-                android:inputType="number" />
+                android:orientation="vertical" />
         </LinearLayout>
 
-        <TextView style="@style/Heading" android:text="@string/transport" />
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/CardTitle" android:text="@string/sec_setup" />
+            <Button android:id="@+id/btn_notif" style="@style/SoftButton" android:layout_marginTop="0dp" android:text="@string/btn_notif" />
+            <Button android:id="@+id/btn_band" style="@style/SoftButton" android:text="@string/btn_band" />
+            <Button android:id="@+id/btn_location" style="@style/SoftButton" android:text="@string/btn_location" />
+            <Button android:id="@+id/btn_battery" style="@style/SoftButton" android:text="@string/btn_battery" />
+            <Button android:id="@+id/btn_waze" style="@style/SoftButton" android:text="@string/btn_waze" />
+        </LinearLayout>
 
-        <RadioGroup
-            android:id="@+id/transport"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <RadioButton android:id="@+id/tr_mifitness" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tr_mifitness" />
-            <RadioButton android:id="@+id/tr_gadgetbridge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tr_gadgetbridge" />
-        </RadioGroup>
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/CardTitle" android:text="@string/transport" />
+            <RadioGroup
+                android:id="@+id/transport"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <RadioButton android:id="@+id/tr_mifitness" style="@style/Choice" android:text="@string/tr_mifitness" />
+                <RadioButton android:id="@+id/tr_gadgetbridge" style="@style/Choice" android:text="@string/tr_gadgetbridge" />
+            </RadioGroup>
+            <EditText
+                android:id="@+id/gb_mac"
+                style="@style/Input"
+                android:importantForAutofill="no"
+                android:layout_width="match_parent"
+                android:hint="@string/gb_mac_hint"
+                android:inputType="textCapCharacters|textNoSuggestions" />
+        </LinearLayout>
 
-        <EditText
-            android:id="@+id/gb_mac"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/gb_mac_hint"
-            android:importantForAutofill="no"
-            android:inputType="textCapCharacters|textNoSuggestions" />
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/CardTitle" android:text="@string/source" />
+            <RadioGroup
+                android:id="@+id/source"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <RadioButton android:id="@+id/src_auto" style="@style/Choice" android:text="@string/src_auto" />
+                <RadioButton android:id="@+id/src_waze" style="@style/Choice" android:text="@string/src_waze" />
+                <RadioButton android:id="@+id/src_gmaps" style="@style/Choice" android:text="@string/src_gmaps" />
+            </RadioGroup>
 
-        <CheckBox
-            android:id="@+id/cams"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/cams_toggle" />
+            <TextView style="@style/Label" android:text="@string/turn_vib" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <EditText
+                    android:id="@+id/turn1"
+                    style="@style/Input"
+                android:importantForAutofill="no"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:hint="@string/turn1_hint"
+                    android:inputType="number" />
+                <EditText
+                    android:id="@+id/turn2"
+                    style="@style/Input"
+                android:importantForAutofill="no"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:hint="@string/turn2_hint"
+                    android:inputType="number" />
+            </LinearLayout>
+        </LinearLayout>
 
-        <TextView style="@style/Note" android:text="@string/cams_legal" />
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/CardTitle" android:text="@string/sec_alerts" />
+            <Switch android:id="@+id/cams" style="@style/Choice" android:text="@string/cams_toggle" />
+            <TextView style="@style/Note" android:text="@string/cams_legal" />
+            <Button android:id="@+id/btn_cameras" style="@style/SoftButton" android:layout_marginTop="12dp" android:text="@string/btn_cameras" />
+            <TextView style="@style/Note" android:text="@string/cams_privacy" />
+        </LinearLayout>
 
-        <CheckBox
-            android:id="@+id/log"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/log_notifs" />
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/CardTitle" android:text="@string/sec_debug" />
+            <Button android:id="@+id/btn_test" style="@style/PrimaryButton" android:layout_marginTop="0dp" android:text="@string/btn_test" />
+            <Button android:id="@+id/btn_log" style="@style/SoftButton" android:text="@string/btn_log" />
+            <Switch android:id="@+id/log" style="@style/Choice" android:layout_marginTop="4dp" android:text="@string/log_notifs" />
+        </LinearLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/about"
-            android:textSize="12sp" />
+        <TextView style="@style/Note" android:layout_marginTop="16dp" android:gravity="center" android:text="@string/about" />
     </LinearLayout>
 </ScrollView>

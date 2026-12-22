@@ -14,16 +14,19 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
+import android.content.res.ColorStateList
+import android.util.Log
 import android.widget.Button
-import android.widget.CheckBox
+import android.widget.CompoundButton
 import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 
 class MainActivity : Activity() {
     private val main = Handler(Looper.getMainLooper())
-    private lateinit var status: TextView
+    private lateinit var status: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,6 +43,7 @@ class MainActivity : Activity() {
         button(R.id.btn_waze) { requestWazeConsent() }
         button(R.id.btn_cameras) { downloadCameras() }
         button(R.id.btn_test) { sendTest() }
+        button(R.id.btn_log) { startActivity(Intent(this, LogActivity::class.java)) }
         loadSettings()
     }
 
@@ -69,25 +73,43 @@ class MainActivity : Activity() {
         val loc = granted(Manifest.permission.ACCESS_FINE_LOCATION)
         val bgLoc = Build.VERSION.SDK_INT < 29 || granted(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
         val battery = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
-        val lines = mutableListOf(
-            getString(R.string.st_notif, mark(listenerOn)),
-            getString(R.string.st_location, mark(loc), mark(bgLoc)),
-            getString(R.string.st_battery, mark(battery)),
-            getString(R.string.st_waze, wazeText()),
-            getString(R.string.st_cameras, CameraStore.load(this).size),
+        val cameras = CameraStore.load(this).size
+        // null = informational, no right or wrong
+        val rows = mutableListOf<Pair<String, Boolean?>>(
+            getString(R.string.st_notif, mark(listenerOn)) to listenerOn,
+            getString(R.string.st_location, mark(loc), mark(bgLoc)) to (loc && bgLoc),
+            getString(R.string.st_battery, mark(battery)) to battery,
+            getString(R.string.st_waze, wazeText()) to when (NavHub.wazeModStatus) {
+                WazeModClient.Status.ACTIVE -> true
+                WazeModClient.Status.NEEDS_CONSENT -> false
+                else -> null
+            },
+            getString(R.string.st_cameras, cameras) to (if (cameras > 0) true else null),
         )
-        if (isXiaomi()) lines += getString(R.string.st_xiaomi_hint)
+        if (isXiaomi()) rows += getString(R.string.st_xiaomi_hint) to null
         if (Prefs.transport(this) == Prefs.TRANSPORT_GADGETBRIDGE) {
-            val gbInstalled = runCatching { packageManager.getPackageInfo(GadgetbridgeLink.PACKAGE, 0) }.isSuccess
+            val gbInstalled = GadgetbridgeLink.installedPackage(this) != null
             val mac = Prefs.gadgetbridgeMac(this)
-            val band = getString(R.string.st_band_gb, if (GadgetbridgeLink.isMac(mac)) mac else getString(R.string.gb_no_mac), mark(gbInstalled))
-            status.text = (listOf(band) + lines).joinToString("\n")
-            return
+            val macOk = GadgetbridgeLink.isMac(mac)
+            val band = getString(R.string.st_band_gb, if (macOk) mac else getString(R.string.gb_no_mac), mark(gbInstalled))
+            return showStatus(listOf(band to (gbInstalled && macOk)) + rows)
         }
-        status.text = lines.joinToString("\n")
+        showStatus(rows)
         BandLink.status(this) { name, allowed ->
-            val band = if (name == null) getString(R.string.st_band_none) else getString(R.string.st_band, name, mark(allowed))
-            status.text = (listOf(band) + lines).joinToString("\n")
+            val band = if (name == null) getString(R.string.st_band_none) to false else getString(R.string.st_band, name, mark(allowed)) to allowed
+            showStatus(listOf(band) + rows)
+        }
+    }
+
+    private fun showStatus(rows: List<Pair<String, Boolean?>>) {
+        status.removeAllViews()
+        for ((text, ok) in rows) {
+            val color = getColor(when (ok) { true -> R.color.ok; false -> R.color.bad; null -> R.color.info })
+            status.addView(TextView(this, null, 0, R.style.StatusRow).apply {
+                this.text = text
+                setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.dot, 0, 0, 0)
+                compoundDrawableTintList = ColorStateList.valueOf(color)
+            })
         }
     }
 
@@ -162,11 +184,13 @@ class MainActivity : Activity() {
     /** Opens the band app and shows a sample screen for a few seconds, to check the install. */
     private fun sendTest() {
         if (NavHub.service != null) return toast(R.string.test_busy)
+        saveSettings() // settings are otherwise saved in onPause, so a just-picked transport would be ignored
         lateinit var link: Link
         val sample = NavState(
             Source.GMAPS, arrow = "right", dist = 180, street = getString(R.string.test_street),
             eta = "14:32", remainDist = 5400, remainTime = 780, alert = Alert("speed", 290, 60, "osm", "test"),
         )
+        Log.i(TAG, "test screen via ${Prefs.transport(this)}")
         link = bandLink(this) { type -> if (type == "hello") link.send(Protocol.nav(sample, "turn1")) }
         link.start()
         main.postDelayed({ link.send(Protocol.nav(sample, "turn1")) }, 4_000)
@@ -187,12 +211,12 @@ class MainActivity : Activity() {
         )
         findViewById<EditText>(R.id.turn1).setText(Prefs.turn1(this).toString())
         findViewById<EditText>(R.id.turn2).setText(Prefs.turn2(this).toString())
-        findViewById<CheckBox>(R.id.log).isChecked = Prefs.logNotifications(this)
+        findViewById<CompoundButton>(R.id.log).isChecked = Prefs.logNotifications(this)
         findViewById<RadioGroup>(R.id.transport).check(
             if (Prefs.transport(this) == Prefs.TRANSPORT_GADGETBRIDGE) R.id.tr_gadgetbridge else R.id.tr_mifitness
         )
         findViewById<EditText>(R.id.gb_mac).setText(Prefs.gadgetbridgeMac(this))
-        findViewById<CheckBox>(R.id.cams).isChecked = Prefs.cameraAlerts(this)
+        findViewById<CompoundButton>(R.id.cams).isChecked = Prefs.cameraAlerts(this)
     }
 
     private fun saveSettings() {
@@ -208,8 +232,8 @@ class MainActivity : Activity() {
             Prefs.TRANSPORT_MI_FITNESS
         }
         val mac = GadgetbridgeLink.normalizeMac(findViewById<EditText>(R.id.gb_mac).text.toString())
-        Prefs.set(this, source, meters(R.id.turn1, 200), meters(R.id.turn2, 50), findViewById<CheckBox>(R.id.log).isChecked, transport, mac,
-            findViewById<CheckBox>(R.id.cams).isChecked)
+        Prefs.set(this, source, meters(R.id.turn1, 200), meters(R.id.turn2, 50), findViewById<CompoundButton>(R.id.log).isChecked, transport, mac,
+            findViewById<CompoundButton>(R.id.cams).isChecked)
     }
 
     private fun button(id: Int, action: () -> Unit) = findViewById<Button>(id).setOnClickListener { action() }
@@ -219,6 +243,7 @@ class MainActivity : Activity() {
     private fun isXiaomi() = Build.MANUFACTURER.lowercase() in setOf("xiaomi", "redmi", "poco")
 
     companion object {
+        private const val TAG = "MainActivity"
         private const val REQ_NOTIF = 1
         private const val REQ_LOCATION = 2
         private const val REQ_BG_LOCATION = 3

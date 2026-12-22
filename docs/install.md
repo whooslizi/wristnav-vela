@@ -53,6 +53,7 @@ Limits: messages only go phone → band, so WristNav can't tell when you close t
 
 ## Troubleshooting
 
+- **See what WristNav sent**: tap **See log** under *Test and troubleshoot*. It shows every message sent to the band, or why one wasn't sent (no band, Gadgetbridge not installed, bad MAC). **Share** sends it as text for a bug report.
 - **"Band: not found"**: open Mi Fitness and make sure the band is connected.
 - **Gadgetbridge: nothing reaches the band**: check the MAC address, that Gadgetbridge is connected, and that its Intent API is on for this band.
 - **The band stays on "Waiting for navigation…"**: start navigating in Maps or Waze. If it's still waiting, check notification access and the HyperOS autostart and battery settings.

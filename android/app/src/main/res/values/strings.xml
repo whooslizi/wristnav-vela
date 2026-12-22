@@ -52,4 +52,19 @@
     <string name="test_street">Test Street</string>
 
     <string name="about">Not affiliated with Xiaomi, Waze or Google. Camera data © OpenStreetMap contributors (ODbL). Camera coverage depends on OSM and may be incomplete.</string>
+
+    <string name="tagline">Turn-by-turn directions on your band</string>
+    <string name="sec_status">Status</string>
+    <string name="sec_setup">Setup</string>
+    <string name="sec_alerts">Camera alerts</string>
+    <string name="sec_debug">Test and troubleshoot</string>
+    <string name="btn_log">See log</string>
+    <string name="log_title">Log</string>
+    <string name="log_refresh">Refresh</string>
+    <string name="log_copy">Copy</string>
+    <string name="log_share">Share</string>
+    <string name="log_back">Back</string>
+    <string name="log_copied">Log copied</string>
+    <string name="log_empty">Nothing logged yet. Send a test screen, then tap Refresh.</string>
+    <string name="log_gb_hint">WristNav\'s own log since it last started. With Gadgetbridge, this shows what was sent, but not whether Gadgetbridge accepted it: for that, turn on log files in Gadgetbridge\'s settings and check its log.</string>
 </resources>

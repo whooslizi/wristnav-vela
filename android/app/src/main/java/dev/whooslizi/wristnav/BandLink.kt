@@ -50,6 +50,7 @@ class BandLink(ctx: Context, private val onBandMessage: (String) -> Unit) : Link
 
     override fun send(json: String) = withNode { n ->
         messageApi.sendMessage(n.id, json.toByteArray())
+            .addOnSuccessListener(mainExec) { Log.i(TAG, "sent to ${n.name ?: n.id}: $json") }
             .addOnFailureListener(mainExec) {
                 Log.w(TAG, "send failed", it)
                 node = null // re-resolve next time, the band may have reconnected
@@ -65,6 +66,7 @@ class BandLink(ctx: Context, private val onBandMessage: (String) -> Unit) : Link
     private fun launch(n: Node) {
         if (helloSeen || launchTries >= LAUNCH_TRIES) return
         launchTries++
+        Log.i(TAG, "opening WristNav on ${n.name ?: n.id} (try $launchTries)")
         nodeApi.launchWearApp(n.id, LAUNCH_PATH).addOnFailureListener(mainExec) { Log.w(TAG, "launch failed", it) }
         main.postDelayed({ launch(n) }, LAUNCH_RETRY_MS)
     }
@@ -74,6 +76,7 @@ class BandLink(ctx: Context, private val onBandMessage: (String) -> Unit) : Link
         messageApi.addListener(n.id) { _, bytes ->
             main.post {
                 val type = Protocol.bandType(bytes) ?: return@post
+                Log.i(TAG, "band says: $type")
                 if (type == "hello") helloSeen = true
                 onBandMessage(type)
             }
