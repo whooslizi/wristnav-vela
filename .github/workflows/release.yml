@@ -64,7 +64,7 @@ jobs:
       - name: Companion app (.apk)
         working-directory: android
         run: |
-          ./gradlew --no-daemon testReleaseUnitTest assembleRelease -PversionName="$VERSION" -PversionCode="$VERSION_CODE"
+          ./gradlew --no-daemon testDebugUnitTest assembleRelease -PversionName="$VERSION" -PversionCode="$VERSION_CODE"
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/wristnav-$VERSION.apk"
 
       - name: Same certificate on both

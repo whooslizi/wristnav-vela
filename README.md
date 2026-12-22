@@ -62,7 +62,7 @@ export WRISTNAV_STORE_PASSWORD=... WRISTNAV_KEY_PASSWORD=...
 
 tools/band-sign.sh                        # writes band/sign/{debug,release}/*.pem (gitignored)
 (cd band && npm ci && npm test && npx aiot release)                     # band/dist/*.rpk
-(cd android && ./gradlew testReleaseUnitTest assembleRelease)           # android/app/build/outputs/apk/release/
+(cd android && ./gradlew testDebugUnitTest assembleRelease)           # android/app/build/outputs/apk/release/
 ```
 
 Notes:
