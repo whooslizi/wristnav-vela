@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { arrowSrc, vibCount, fmtDist, fmtTime, parseMessage } from '../src/common/nav.js'
+import { arrowSrc, vibCount, fmtDist, fmtTime, parseMessage, describeRaw } from '../src/common/nav.js'
 
 const U = { m: 'm', km: 'km', h: 'h', min: 'min' }
 
@@ -31,4 +31,17 @@ test('messages', () => {
   assert.equal(parseMessage('not json'), null)
   assert.equal(vibCount('cam2'), 4)
   assert.equal(vibCount(undefined), 0)
+})
+
+test('messages as bytes, as Gadgetbridge may deliver them', () => {
+  const json = '{"v":1,"type":"nav","street":"Đường Láng ✓","dist":5}'
+  const bytes = new TextEncoder().encode(json)
+  assert.equal(parseMessage(bytes).street, 'Đường Láng ✓')
+  assert.equal(parseMessage(bytes.buffer).dist, 5)
+  assert.equal(parseMessage(Array.from(bytes)).type, 'nav')
+  assert.equal(parseMessage({ data: json }).dist, 5)
+  assert.equal(parseMessage({ data: { v: 1, type: 'end' } }).type, 'end')
+  assert.equal(parseMessage({ v: 1, type: 'end' }).type, 'end')
+  assert.equal(parseMessage(new Uint8Array([1, 2, 3])), null)
+  assert.match(describeRaw(new Uint8Array([123])), /^Uint8Array /)
 })

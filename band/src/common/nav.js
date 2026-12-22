@@ -39,12 +39,43 @@ export function fmtTime(s, u) {
   return Math.floor(min / 60) + ' ' + u.h + ' ' + (rest < 10 ? '0' : '') + rest + ' ' + u.min
 }
 
+// UTF-8 bytes → string. Vela may not have TextDecoder.
+function utf8(bytes) {
+  let out = ''
+  for (let i = 0; i < bytes.length; ) {
+    const b = bytes[i++]
+    let c
+    if (b < 0x80) c = b
+    else if (b < 0xe0) c = ((b & 0x1f) << 6) | (bytes[i++] & 0x3f)
+    else if (b < 0xf0) c = ((b & 0x0f) << 12) | ((bytes[i++] & 0x3f) << 6) | (bytes[i++] & 0x3f)
+    else {
+      c = ((b & 0x07) << 18) | ((bytes[i++] & 0x3f) << 12) | ((bytes[i++] & 0x3f) << 6) | (bytes[i++] & 0x3f)
+      c -= 0x10000
+      out += String.fromCharCode(0xd800 + (c >> 10))
+      c = 0xdc00 + (c & 0x3ff)
+    }
+    out += String.fromCharCode(c)
+  }
+  return out
+}
+
+// Mi Fitness delivers a string; Gadgetbridge sends raw bytes, which may arrive as an ArrayBuffer, a typed array or a
+// plain array of numbers. Some builds also wrap the payload in another {data}.
+function toObject(raw) {
+  if (raw && typeof raw === 'object' && !Array.isArray(raw) && !ArrayBuffer.isView(raw) && !(raw instanceof ArrayBuffer)) {
+    return raw.type === undefined && raw.data !== undefined ? toObject(raw.data) : raw
+  }
+  if (raw instanceof ArrayBuffer) raw = new Uint8Array(raw)
+  if (Array.isArray(raw) || ArrayBuffer.isView(raw)) raw = utf8(raw)
+  return typeof raw === 'string' ? JSON.parse(raw) : null
+}
+
 // Returns the message object, or null for garbage/unknown types.
 // A message from a newer protocol returns {type: 'too_new'}.
 export function parseMessage(raw) {
   let msg
   try {
-    msg = typeof raw === 'string' ? JSON.parse(raw) : raw
+    msg = toObject(raw)
   } catch (e) {
     return null
   }
@@ -52,4 +83,17 @@ export function parseMessage(raw) {
   if (msg.v > PROTOCOL_VERSION) return { type: 'too_new' }
   if (msg.type !== 'nav' && msg.type !== 'end') return null
   return msg
+}
+
+// A short description of a message the band couldn't read, shown on screen to tell "nothing arrives" from
+// "something arrives in a form we don't understand".
+export function describeRaw(raw) {
+  let kind = Object.prototype.toString.call(raw).slice(8, -1)
+  let text
+  try {
+    text = typeof raw === 'string' ? raw : JSON.stringify(raw)
+  } catch (e) {
+    text = String(raw)
+  }
+  return kind + ' ' + String(text).slice(0, 60)
 }

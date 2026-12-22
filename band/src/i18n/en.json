@@ -1,5 +1,6 @@
 {
   "waiting": "Waiting for navigation…",
+  "unreadable": "Got a message it can't read:",
   "disconnected": "Phone disconnected",
   "update": "Update WristNav on the phone",
   "arrived": "Navigation ended",

@@ -30,7 +30,7 @@ import interconnect from '@system.interconnect'
 import vibrator from '@system.vibrator'
 import brightness from '@system.brightness'
 import app from '@system.app'
-import { PROTOCOL_VERSION, arrowSrc, vibCount, fmtDist, fmtTime, parseMessage } from '../../common/nav.js'
+import { PROTOCOL_VERSION, arrowSrc, vibCount, fmtDist, fmtTime, parseMessage, describeRaw } from '../../common/nav.js'
 
 const ALERT_COLOR = { speed: '#C62828', red: '#B71C1C', police: '#1565C0' }
 const END_DELAY_MS = 3000
@@ -88,7 +88,10 @@ export default {
 
   onMessage(raw) {
     const msg = parseMessage(raw)
-    if (!msg) return
+    if (!msg) {
+      if (this.phase === 'waiting') this.statusText = this.$t('unreadable') + ' ' + describeRaw(raw)
+      return
+    }
     this.connected = true
     if (msg.type === 'too_new') {
       this.phase = 'too_new'
