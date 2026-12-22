@@ -33,9 +33,9 @@
     <string name="turn1_hint">First, e.g. 200</string>
     <string name="turn2_hint">Second, e.g. 50</string>
     <string name="transport">Connection to the band</string>
-    <string name="tr_mifitness">Mi Fitness (recommended)</string>
-    <string name="tr_gadgetbridge">Gadgetbridge (phone → band only)</string>
-    <string name="gb_mac_hint">Band MAC for Gadgetbridge, e.g. AA:BB:CC:DD:EE:FF</string>
+    <string name="tr_mifitness">Mi Fitness (two-way)</string>
+    <string name="tr_gadgetbridge">Gadgetbridge (default, phone → band only)</string>
+    <string name="gb_mac_hint">Band MAC, e.g. AA:BB:CC:DD:EE:FF</string>
     <string name="st_band_gb">Band via Gadgetbridge: %1$s (Gadgetbridge installed %2$s). Turn on its Intent API for the band.</string>
     <string name="gb_no_mac">set the band MAC below</string>
     <string name="cams_toggle">Camera and police alerts</string>
@@ -67,4 +67,5 @@
     <string name="log_copied">Log copied</string>
     <string name="log_empty">Nothing logged yet. Send a test screen, then tap Refresh.</string>
     <string name="log_gb_hint">WristNav\'s own log since it last started. With Gadgetbridge, this shows what was sent, but not whether Gadgetbridge accepted it: for that, turn on log files in Gadgetbridge\'s settings and check its log.</string>
+    <string name="st_vivo_hint">vivo/iQOO: in Settings → Battery → Background power consumption management, allow WristNav and Gadgetbridge to run in the background.</string>
 </resources>

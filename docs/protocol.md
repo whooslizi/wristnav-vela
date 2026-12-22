@@ -4,11 +4,11 @@ Each message is one JSON object, at most **240 bytes** of UTF-8. The same messag
 
 ## Transports
 
-**Mi Fitness (default):** Xiaomi interconnect (see research.md §1).
+**Mi Fitness:** Xiaomi interconnect (see research.md §1).
 - Phone → band: `MessageApi.sendMessage(nodeId, utf8Bytes)`. The band gets the string in `conn.onmessage` as `data`.
 - Band → phone: `conn.send({data: obj})`. The phone gets the bytes in `OnMessageReceivedListener`.
 
-**Gadgetbridge (optional, phone → band only):** one broadcast per message to Gadgetbridge's Intent API (research.md §5):
+**Gadgetbridge (default, phone → band only):** one broadcast per message to Gadgetbridge's Intent API (research.md §5):
 ```
 action  nodomain.freeyourgadget.gadgetbridge.command.SEND_WATCH_APP_MESSAGE
 package nodomain.freeyourgadget.gadgetbridge

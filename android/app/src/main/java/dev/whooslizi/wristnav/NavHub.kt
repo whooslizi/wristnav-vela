@@ -17,7 +17,7 @@ object Prefs {
     fun turn1(ctx: Context): Int = sp(ctx).getInt("turn1", 200)
     fun turn2(ctx: Context): Int = sp(ctx).getInt("turn2", 50)
     fun logNotifications(ctx: Context): Boolean = sp(ctx).getBoolean("log", false)
-    fun transport(ctx: Context): String = sp(ctx).getString("transport", TRANSPORT_MI_FITNESS) ?: TRANSPORT_MI_FITNESS
+    fun transport(ctx: Context): String = sp(ctx).getString("transport", TRANSPORT_GADGETBRIDGE) ?: TRANSPORT_GADGETBRIDGE
     fun gadgetbridgeMac(ctx: Context): String = sp(ctx).getString("gb_mac", "") ?: ""
     fun cameraAlerts(ctx: Context): Boolean = sp(ctx).getBoolean("cams", true)
 

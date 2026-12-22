@@ -41,8 +41,8 @@
                 android:id="@+id/transport"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
-                <RadioButton android:id="@+id/tr_mifitness" style="@style/Choice" android:text="@string/tr_mifitness" />
                 <RadioButton android:id="@+id/tr_gadgetbridge" style="@style/Choice" android:text="@string/tr_gadgetbridge" />
+                <RadioButton android:id="@+id/tr_mifitness" style="@style/Choice" android:text="@string/tr_mifitness" />
             </RadioGroup>
             <EditText
                 android:id="@+id/gb_mac"

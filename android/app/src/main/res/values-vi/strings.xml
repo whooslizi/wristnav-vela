@@ -30,9 +30,9 @@
     <string name="turn1_hint">Lần đầu, vd. 200</string>
     <string name="turn2_hint">Lần hai, vd. 50</string>
     <string name="transport">Kết nối tới vòng đeo</string>
-    <string name="tr_mifitness">Mi Fitness (khuyên dùng)</string>
-    <string name="tr_gadgetbridge">Gadgetbridge (chỉ điện thoại → vòng đeo)</string>
-    <string name="gb_mac_hint">Địa chỉ MAC vòng đeo cho Gadgetbridge, vd. AA:BB:CC:DD:EE:FF</string>
+    <string name="tr_mifitness">Mi Fitness (hai chiều)</string>
+    <string name="tr_gadgetbridge">Gadgetbridge (mặc định, chỉ điện thoại → vòng đeo)</string>
+    <string name="gb_mac_hint">MAC vòng đeo, vd. AA:BB:CC:DD:EE:FF</string>
     <string name="st_band_gb">Vòng đeo qua Gadgetbridge: %1$s (đã cài Gadgetbridge %2$s). Hãy bật Intent API cho vòng đeo trong Gadgetbridge.</string>
     <string name="gb_no_mac">nhập MAC vòng đeo bên dưới</string>
     <string name="cams_toggle">Cảnh báo camera và cảnh sát</string>
@@ -64,4 +64,5 @@
     <string name="log_copied">Đã sao chép log</string>
     <string name="log_empty">Chưa có log. Hãy gửi màn hình thử rồi bấm Làm mới.</string>
     <string name="log_gb_hint">Log của WristNav kể từ lần khởi động gần nhất. Với Gadgetbridge, log cho thấy những gì đã gửi, nhưng không cho biết Gadgetbridge có nhận hay không: để xem điều đó, hãy bật ghi file log trong cài đặt Gadgetbridge và xem log của nó.</string>
+    <string name="st_vivo_hint">vivo/iQOO: vào Cài đặt → Pin → Quản lý tiêu thụ điện nền, cho phép WristNav và Gadgetbridge chạy nền.</string>
 </resources>

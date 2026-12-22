@@ -23,7 +23,7 @@ What each source provides:
 
 The details are in [docs/research.md](docs/research.md).
 
-Connection to the band: through Mi Fitness (default, two-way), or through Gadgetbridge's Intent API (phone → band only) if you don't use Mi Fitness.
+Connection to the band: through Gadgetbridge's Intent API (default, phone → band only), or through Mi Fitness (two-way).
 
 ## Things to know
 

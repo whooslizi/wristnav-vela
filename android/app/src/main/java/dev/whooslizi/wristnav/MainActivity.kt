@@ -16,6 +16,7 @@ import android.os.PowerManager
 import android.provider.Settings
 import android.content.res.ColorStateList
 import android.util.Log
+import android.view.View
 import android.widget.Button
 import android.widget.CompoundButton
 import android.widget.EditText
@@ -45,6 +46,19 @@ class MainActivity : Activity() {
         button(R.id.btn_test) { sendTest() }
         button(R.id.btn_log) { startActivity(Intent(this, LogActivity::class.java)) }
         loadSettings()
+        showTransport()
+        findViewById<RadioGroup>(R.id.transport).setOnCheckedChangeListener { _, _ ->
+            saveSettings()
+            showTransport()
+            refreshStatus()
+        }
+    }
+
+    /** The Mi Fitness permission button means nothing with Gadgetbridge, and the MAC field nothing without it. */
+    private fun showTransport() {
+        val gb = findViewById<RadioGroup>(R.id.transport).checkedRadioButtonId == R.id.tr_gadgetbridge
+        findViewById<Button>(R.id.btn_band).visibility = if (gb) View.GONE else View.VISIBLE
+        findViewById<EditText>(R.id.gb_mac).visibility = if (gb) View.VISIBLE else View.GONE
     }
 
     override fun onResume() {
@@ -87,6 +101,7 @@ class MainActivity : Activity() {
             getString(R.string.st_cameras, cameras) to (if (cameras > 0) true else null),
         )
         if (isXiaomi()) rows += getString(R.string.st_xiaomi_hint) to null
+        if (Build.MANUFACTURER.lowercase() in setOf("vivo", "iqoo")) rows += getString(R.string.st_vivo_hint) to null
         if (Prefs.transport(this) == Prefs.TRANSPORT_GADGETBRIDGE) {
             val gbInstalled = GadgetbridgeLink.installedPackage(this) != null
             val mac = Prefs.gadgetbridgeMac(this)
