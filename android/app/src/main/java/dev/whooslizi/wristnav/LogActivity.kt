@@ -39,7 +39,7 @@ class LogActivity : Activity() {
         Thread {
             val log = runCatching {
                 val args = listOf("logcat", "-d", "-v", "time", "-t", MAX_LINES.toString(), "--pid=${Process.myPid()}") +
-                    TAGS.map { "$it:V" } + "*:W" // our tags in full, Android's own chatter only from warnings up
+                    TAGS.map { "$it:V" } + "AndroidRuntime:E" + "*:S" // our tags and crashes only: some phones log hundreds of system warnings a minute
                 val p = ProcessBuilder(args)
                     .redirectErrorStream(true).start()
                 p.inputStream.bufferedReader().use { it.readText() }.also { p.waitFor() }
